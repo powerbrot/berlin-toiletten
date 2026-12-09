@@ -1,0 +1,45 @@
+{
+  "name": "berlin-toiletten",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "test": "vitest run",
+    "snapshot": "tsx scripts/update-snapshot.mts",
+    "predev": "node scripts/copy-maplibre-worker.mjs",
+    "prebuild": "node scripts/copy-maplibre-worker.mjs",
+    "lor": "tsx scripts/lor-grenzen.mts",
+    "einwohnerdichte": "tsx scripts/einwohnerdichte.mts",
+    "versorgung": "tsx scripts/versorgung.mts"
+  },
+  "dependencies": {
+    "@base-ui/react": "^1.9.0",
+    "@phosphor-icons/react": "^2.1.10",
+    "class-variance-authority": "^0.7.1",
+    "cn": "^0.5.2",
+    "maplibre-gl": "^6.21.0",
+    "next": "16.5.1",
+    "opening_hours": "^3.16.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-map-gl": "^8.1.3",
+    "server-only": "^0.0.1",
+    "shadcn": "^4.24.1",
+    "tw-animate-css": "^1.4.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^24.19.4",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.1",
+    "tailwindcss": "4.3.3",
+    "tsx": "^4.23.15",
+    "typescript": "^5",
+    "vitest": "^5.1.2"
+  }
+}

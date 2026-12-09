@@ -1,0 +1,237 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-geist-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/*
+ * Farben: kühle Neutraltöne, eine Akzentfarbe (Grün = "geöffnet" auf der Karte).
+ * Rot nur als Zustandsfarbe "geschlossen". Kontraste nach WCAG AA geprüft.
+ */
+:root {
+  --background: oklch(0.985 0.002 247);
+  --foreground: oklch(0.21 0.015 255);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.21 0.015 255);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.21 0.015 255);
+  --primary: oklch(0.5 0.12 158);
+  --primary-foreground: oklch(0.985 0.01 158);
+  --secondary: oklch(0.955 0.004 247);
+  --secondary-foreground: oklch(0.27 0.015 255);
+  --muted: oklch(0.955 0.004 247);
+  --muted-foreground: oklch(0.47 0.015 255);
+  --accent: oklch(0.95 0.025 158);
+  --accent-foreground: oklch(0.32 0.08 158);
+  --destructive: oklch(0.55 0.2 18);
+  --border: oklch(0.91 0.005 247);
+  --input: oklch(0.88 0.006 247);
+  --ring: oklch(0.5 0.12 158);
+  --chart-1: oklch(0.5 0.12 158);
+  --chart-2: oklch(0.55 0.2 18);
+  --chart-3: oklch(0.7 0.01 255);
+  --chart-4: oklch(0.47 0.015 255);
+  --chart-5: oklch(0.27 0.015 255);
+  --radius: 0.5rem;
+  --sidebar: oklch(0.985 0.002 247);
+  --sidebar-foreground: oklch(0.21 0.015 255);
+  --sidebar-primary: oklch(0.5 0.12 158);
+  --sidebar-primary-foreground: oklch(0.985 0.01 158);
+  --sidebar-accent: oklch(0.95 0.025 158);
+  --sidebar-accent-foreground: oklch(0.32 0.08 158);
+  --sidebar-border: oklch(0.91 0.005 247);
+  --sidebar-ring: oklch(0.5 0.12 158);
+  /* Kartenpunkte (hex, weil MapLibre kein oklch kennt) */
+  --punkt-offen: #12825a;
+  --punkt-geschlossen: #d03a52;
+  --punkt-unklar: #8a909a;
+}
+
+:root[data-theme="dark"] {
+  --background: oklch(0.18 0.012 255);
+  --foreground: oklch(0.95 0.005 247);
+  --card: oklch(0.22 0.012 255);
+  --card-foreground: oklch(0.95 0.005 247);
+  --popover: oklch(0.22 0.012 255);
+  --popover-foreground: oklch(0.95 0.005 247);
+  --primary: oklch(0.74 0.13 158);
+  --primary-foreground: oklch(0.2 0.04 158);
+  --secondary: oklch(0.26 0.012 255);
+  --secondary-foreground: oklch(0.95 0.005 247);
+  --muted: oklch(0.26 0.012 255);
+  --muted-foreground: oklch(0.72 0.012 250);
+  --accent: oklch(0.3 0.04 158);
+  --accent-foreground: oklch(0.9 0.05 158);
+  --destructive: oklch(0.7 0.17 18);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 16%);
+  --ring: oklch(0.74 0.13 158);
+  --chart-1: oklch(0.74 0.13 158);
+  --chart-2: oklch(0.7 0.17 18);
+  --chart-3: oklch(0.55 0.01 255);
+  --chart-4: oklch(0.72 0.012 250);
+  --chart-5: oklch(0.9 0.005 247);
+  --sidebar: oklch(0.2 0.012 255);
+  --sidebar-foreground: oklch(0.95 0.005 247);
+  --sidebar-primary: oklch(0.74 0.13 158);
+  --sidebar-primary-foreground: oklch(0.2 0.04 158);
+  --sidebar-accent: oklch(0.3 0.04 158);
+  --sidebar-accent-foreground: oklch(0.9 0.05 158);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.74 0.13 158);
+  --punkt-offen: #34c48b;
+  --punkt-geschlossen: #f0647a;
+  --punkt-unklar: #8a909a;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+    color-scheme: light;
+  }
+  html[data-theme="dark"] {
+    color-scheme: dark;
+  }
+
+  /* Mobil: kein grauer Tap-Blitz, keine Schriftvergrößerung im Querformat,
+     kein Pull-to-Refresh/Gummiband der ganzen Seite (die Seitenleiste scrollt selbst) */
+  html {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  html,
+  body {
+    overscroll-behavior: none;
+  }
+
+  /* Bedienelemente: sofortiger Klick ohne Doppeltipp-Verzögerung,
+     langes Drücken markiert keinen Text. Inhaltstext bleibt markierbar. */
+  button,
+  [role="button"],
+  [role="radio"],
+  [role="switch"],
+  label {
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+  a {
+    touch-action: manipulation;
+  }
+
+  /* iOS zoomt in Felder unter 16px hinein und nicht wieder heraus */
+  @media (pointer: coarse) {
+    input,
+    textarea,
+    select {
+      font-size: 16px !important;
+    }
+  }
+}
+/* MapLibre-Bedienelemente an das Theme anpassen */
+.maplibregl-ctrl-group {
+  border-radius: var(--radius) !important;
+  box-shadow: 0 1px 2px oklch(0.21 0.015 255 / 0.12) !important;
+}
+[data-theme="dark"] .maplibregl-ctrl-group {
+  background: var(--card) !important;
+}
+[data-theme="dark"] .maplibregl-ctrl-group button + button {
+  border-top-color: var(--border) !important;
+}
+[data-theme="dark"] .maplibregl-ctrl button .maplibregl-ctrl-icon {
+  filter: invert(1);
+}
+[data-theme="dark"] .maplibregl-ctrl-attrib {
+  background: oklch(0.18 0.012 255 / 0.8) !important;
+  color: var(--muted-foreground);
+}
+[data-theme="dark"] .maplibregl-ctrl-attrib a {
+  color: var(--foreground) !important;
+}
+
+/*
+ * Bottom Sheet: Vor der Hydrierung (Server-HTML) steht die Seitenleiste mobil schon als kleines Sheet unten.
+ * Danach übernimmt der Base-UI-Drawer (src/components/mobiles-blatt.tsx).
+ */
+@media (width < 48rem) {
+  .blatt {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 10;
+    height: calc(100% - 3rem);
+    transform: translateY(calc(100% - 7.5rem - env(safe-area-inset-bottom)));
+    border-top: 1px solid var(--border);
+    border-radius: 1rem 1rem 0 0;
+    box-shadow: 0 -6px 24px oklch(0.21 0.015 255 / 0.12);
+    overflow: hidden;
+  }
+  /* Bedienelemente unten links bleiben über dem Sheet sichtbar */
+  .blatt-karte .maplibregl-ctrl-bottom-left {
+    bottom: var(--blatt-sicht, 7.5rem);
+    transition: bottom 450ms cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  /* Quellenangabe ("i") unten rechts knapp über dem kleinen Sheet. Sie fährt nicht mit:
+     Zieht man das Sheet hoch, schiebt es sich darüber (es liegt über der Karte). */
+  .blatt-karte .maplibregl-ctrl-bottom-right {
+    bottom: var(--blatt-klein, 7.5rem);
+  }
+}
+@media (width < 48rem) and (prefers-reduced-motion: reduce) {
+  .blatt-karte .maplibregl-ctrl-bottom-left {
+    transition: none;
+  }
+}

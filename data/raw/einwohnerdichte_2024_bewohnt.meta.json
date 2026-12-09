@@ -1,0 +1,12 @@
+{
+  "quelle": "https://gdi.berlin.de/services/wfs/ua_einwohnerdichte_2024",
+  "ebene": "ua_einwohnerdichte_2024:ua_einwohnerdichte_2024",
+  "abfrage": "https://gdi.berlin.de/services/wfs/ua_einwohnerdichte_2024?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=ua_einwohnerdichte_2024%3Aua_einwohnerdichte_2024&OUTPUTFORMAT=application/json&SRSNAME=EPSG:4326",
+  "datensatz": "https://daten.berlin.de/datensaetze/einwohnerdichte-2024-umweltatlas-wfs-c085adc5",
+  "lizenz": "CC BY 3.0 DE, Amt für Statistik Berlin-Brandenburg / Einwohnerdichte 2024 (Umweltatlas)",
+  "stand": "2024",
+  "abgerufen": "2026-12-09T20:11:12.947Z",
+  "bloeckeGesamt": 26426,
+  "bloeckeBewohnt": 15102,
+  "einwohner": 3896900
+}
